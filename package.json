@@ -1,0 +1,77 @@
+{
+  "name": "image-import-copier",
+  "displayName": "Image Import Copier",
+  "description": "Generate and copy React image import statements from a folder.",
+  "version": "1.0.0",
+  "publisher": "local-dev",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "keywords": [
+    "react",
+    "images",
+    "import",
+    "clipboard",
+    "assets"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "imageImportCopier.copyImageImports",
+        "title": "Copy Image Imports",
+        "category": "Image Import Copier"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "imageImportCopier.copyImageImports",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation@8"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Image Import Copier",
+      "properties": {
+        "imageImportCopier.defaultPrefix": {
+          "type": "string",
+          "default": "@/assets/images",
+          "description": "Default prefix shown when generating imports."
+        },
+        "imageImportCopier.recursive": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include images from subfolders when generating imports."
+        },
+        "imageImportCopier.extensions": {
+          "type": "array",
+          "default": [
+            ".png",
+            ".jpg",
+            ".jpeg",
+            ".svg",
+            ".webp"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "File extensions included when generating imports."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check": "node -c extension.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.6.2"
+  }
+}
+
